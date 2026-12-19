@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening…</title>
+<style>body{font:17px/1.5 system-ui,'Segoe UI',sans-serif;padding:40px;color:#0f1b24}a{color:#0e7c7b}</style></head><body><p id="msg">Opening this page…</p>
+<script>
+// A page the static copy does not have (a certificate, a search): start the in-browser server once, then show it live.
+(function () {
+  var base = "/", key = "riseola-404:" + location.pathname + location.search, msg = document.getElementById("msg");
+  function give() { msg.innerHTML = 'This page is not part of the demo. <a href="' + base + '">Go to the home page</a> or <a href="' + base + 'app/">open the web app</a>.'; }
+  if (location.pathname.indexOf(base) !== 0 || !("serviceWorker" in navigator) || sessionStorage.getItem(key)) return give();
+  sessionStorage.setItem(key, "1");
+  navigator.serviceWorker.register(base + "sw.js", { scope: base, type: "module" }).then(function () {
+    if (navigator.serviceWorker.controller) return location.reload();
+    navigator.serviceWorker.addEventListener("controllerchange", function () { location.reload(); }, { once: true });
+  }, give);
+  setTimeout(give, 15000);
+})();
+</script></body></html>
