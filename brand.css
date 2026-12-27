@@ -386,3 +386,10 @@ button.vis-spot:focus-visible, .vis-choice:focus-visible { outline: 3px solid va
 .vis-say { margin: 0; white-space: pre-wrap; outline: none; } .vis-who { color: var(--vis-a); }
 .vis-choice { text-align: left; min-height: 44px; padding: .6rem .9rem; border-radius: 12px; border: 1px solid var(--vis-line); background: var(--vis-bg); color: var(--vis-fg); font: inherit; cursor: pointer; }
 .vis-choice:hover { border-color: var(--vis-a); } .vis-choice.again { justify-self: start; }
+
+/* the video player on a course page (web/watch.html) */
+.watchframe { display: block; width: 100%; min-height: 420px; border: 0; background: transparent; color-scheme: normal; }
+@media (max-width: 600px) { .watchframe { min-height: 300px; } }
+#videos { scroll-margin-top: 5rem; }
+
+.facts .pill.brand { font: 600 .8rem/1.4 var(--ui); gap: .3rem; }

@@ -58,6 +58,8 @@ window.RISEOLA_DEMO = {"base":"/","title":"Riseola Writing · online demo","pass
     else if (String(d.stage).startsWith("failed")) fail("The demo could not start: " + d.stage.slice(8) + ". Try reloading the page.");
     else if (!started && d.stage && d.stage !== "idle") say(d.stage + "…");
   });
+  // a returning visitor first sees the page kept by the older worker: when a newer one takes over, show the new page at once
+  if (MODE === "page" && SW.controller) SW.addEventListener("controllerchange", () => { const k = "riseola-new:" + location.pathname; if (Date.now() - Number(sessionStorage.getItem(k) || 0) < 60000) return; sessionStorage.setItem(k, String(Date.now())); location.reload(); });
   const kick = () => SW.controller.postMessage({ type: "riseola-boot" });
   SW.register(BASE + "sw.js", { scope: BASE, type: "module" }).then(() => {
     if (MODE === "page") return;
